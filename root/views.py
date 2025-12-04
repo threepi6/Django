@@ -2,8 +2,15 @@ from django.shortcuts import render
 from django.http import HttpResponse
 
 def home(request):
-    return HttpResponse('<h1>Hello</h1>')
+    context = {
+        "name" : "sepehr",
+        "family" : "madadi"
+    }
+    return render(request,'root/index.html', context = context)
 
-def aboutus(request):
-    return HttpResponse('<h1>0912000200</h1>')
+def about(request):
+    return render(request,'root/about.html')
+
+def contact(request):
+    return render(request,'root/contact.html')
 # Create your views here.
